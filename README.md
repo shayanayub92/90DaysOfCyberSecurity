@@ -5,7 +5,27 @@
 
 <a href="https://trendshift.io/repositories/1948" target="_blank"><img src="https://trendshift.io/api/badge/repositories/1948" alt="farhanashrafdev%2F90DaysOfCyberSecurity | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 
+## 90 Days of Cybersecurity — My Learning Journey
+
+- **Challenge Objective:** Build strong, verifiable, hands-on cybersecurity skills over 90 days on Kali Linux and document every lab and concept publicly.
+- **Core Focus Areas:** Networking, Ethical Hacking, SOC Analysis, Security Automation, and Penetration Testing.
+- **Practical Learning Approach:** Terminal-first, output-verified learning. Every topic is practiced directly in Linux, broken down command-by-command, mapped to real-world SOC/pentesting/automation workflows, and recorded only after actual hands-on execution.
+- **Personal Progress & Notes:**
+  - Overall Tracker: [`SHAYAN_PROGRESS.md`](./SHAYAN_PROGRESS.md)
+  - Day 1 Notes: [`my-notes/day-01-networking-fundamentals.md`](./my-notes/day-01-networking-fundamentals.md)
+
+### Daily Progress Table
+
+| Day | Topic | Status | Exercises Completed | Notes & Next Step |
+| --- | --- | --- | --- | --- |
+| Day 1 | Networking Fundamentals (`ip`, `ping`, `ip route`, DNS, `traceroute`) | **IN PROGRESS** | 11 | [Day 1 Notes](./my-notes/day-01-networking-fundamentals.md) — Next: `ip neigh` (ARP/neighbor table) |
+| Day 2 | Network+ — IPv4 Addressing, Subnetting, CIDR | Pending | 0 | — |
+
+---
+
 ## 📚 Table of Contents
+
+- [90 Days of Cybersecurity — My Learning Journey](#90-days-of-cybersecurity--my-learning-journey)
 
 - [Introduction](#-introduction)
 - [Goals and Audience](#-goals-and-audience)
