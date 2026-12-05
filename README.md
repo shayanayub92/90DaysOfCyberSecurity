@@ -18,8 +18,8 @@
 
 | Day | Topic | Status | Exercises Completed | Notes & Next Step |
 | --- | --- | --- | --- | --- |
-| Day 1 | Networking Fundamentals (`ip`, `ping`, `ip route`, DNS, `traceroute`) | **IN PROGRESS** | 11 | [Day 1 Notes](./my-notes/day-01-networking-fundamentals.md) — Next: `ip neigh` (ARP/neighbor table) |
-| Day 2 | Network+ — IPv4 Addressing, Subnetting, CIDR | Pending | 0 | — |
+| Day 1 | Networking Fundamentals (`ip`, `ping`, `ip route`, DNS, `traceroute`, `ip neigh`, Wireshark ARP) | **COMPLETED** *(Personal Session)* | 16 | [Day 1 Notes](./my-notes/day-01-networking-fundamentals.md) — Personal Day 1 practical labs & assessment complete (ARP score: 3/3). Original [Day 1-7: Network+](#day-1-7-network) playlist still pending. |
+| Day 2 | Network+ — IPv4 Addressing, Subnetting, CIDR | **NOT STARTED** | 0 | — |
 
 ---
 
