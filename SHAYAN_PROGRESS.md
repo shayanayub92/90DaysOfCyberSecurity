@@ -3,12 +3,14 @@
 > **Rules:** Items are only marked `[x]` after completing the hands-on tasks and confirming them. Personal practical sessions are tracked separately from the upstream challenge's multi-day video playlists so nothing is marked complete prematurely.
 
 **Personal Day 1 Status:** Day 1: Networking Fundamentals — **COMPLETED** (16/16 Activities)
+**Personal Day 2 Status:** Day 2: IPv4 Addressing, Subnetting, Network Discovery & Local Service Exposure — **COMPLETED & CLOSED** (13/13 Activities)
 **Original Challenge (`Day 1-7: Network+`) Status:** **PENDING** (Professor Messer N10-009 Playlist & related playlist exercises remain)
-**Day 2 Status:** **NOT STARTED**
 **Started:** 2026-12-04
-**Last Updated:** 2026-12-05
+**Last Updated:** 2026-12-13
 **Completed Activities (Day 1):** 16
+**Completed Activities (Day 2):** 13
 **Tools Used (Day 1):** Kali Linux, terminal, `ping`, `traceroute`, Wireshark
+**Tools Used (Day 2):** Kali Linux, `ipcalc`, `nmap`, `ip`, `ss`, `systemctl`, Wireshark
 
 ---
 
@@ -59,7 +61,51 @@ Detailed notes: [`my-notes/day-01-networking-fundamentals.md`](my-notes/day-01-n
 
 ---
 
+## Day 2: IPv4 Addressing, Subnetting, Network Discovery & Local Service Exposure — COMPLETED & CLOSED (Personal Practical Session)
+
+Detailed notes: [`my-notes/day-02-ipv4-subnetting-network-discovery.md`](my-notes/day-02-ipv4-subnetting-network-discovery.md)
+
+### Completed Learning Activities (13/13)
+- [x] 1. IPv4 addressing theory — 32-bit structure, public vs. private IP ranges (RFC 1918), APIPA (`169.254.0.0/16`), and cloud metadata IP concepts (`169.254.169.254`).
+- [x] 2. CIDR & subnetting theory — CIDR notation, subnet masks, network address, broadcast address, first/last usable hosts, and usable host formula.
+- [x] 3. `ipcalc 192.168.10.75/26` — Network `192.168.10.64/26`, range `192.168.10.65 - 192.168.10.126`, broadcast `192.168.10.127`, `62` usable hosts.
+- [x] 4. `ipcalc 10.10.20.130/25` — Network `10.10.20.128/25`, range `10.10.20.129 - 10.10.20.254`, broadcast `10.10.20.255`, `126` usable hosts.
+- [x] 5. `ipcalc 172.17.0.1/16` — Network `172.17.0.0/16`, range `172.17.0.1 - 172.17.255.254`, broadcast `172.17.255.255`, `65,534` usable hosts.
+- [x] 6. Manual subnetting exercise (`192.168.1.100/26`) — Network `192.168.1.64`, broadcast `192.168.1.127`, `62` usable hosts.
+- [x] 7. `nmap -sn <LOCAL_SUBNET>/24` — LAN host discovery identifying 6 active devices (local router `<GATEWAY_IP>`, 4 LAN clients, and Kali host `<LOCAL_HOST_IP>`; illustrative anonymized example subnet: `192.168.50.0/24`).
+- [x] 8. `ip neigh`, `ip neigh show <GATEWAY_IP>`, & Wireshark `arp` filter — Confirmed router MAC `<ROUTER_MAC>` and observed live ARP requests and replies.
+- [x] 9. TCP & UDP fundamentals — Connection-oriented vs. connectionless communication, TCP reliability, UDP characteristics, and common ports (`21` FTP, `22` SSH, `53` DNS, `80` HTTP, `443` HTTPS, `631` IPP).
+- [x] 10. `sudo nmap -sV 127.0.0.1` — Local service/version scan identifying `631/tcp` open (`IPP`, `CUPS 2.4`).
+- [x] 11. `systemctl status cups` — Verified CUPS Scheduler active and running with printing processes (`cupsd`, `foo2zjs`, Ghostscript).
+- [x] 12. `sudo ss -lntp` — Verified all listed listening TCP sockets (Antigravity internal services, language servers, and CUPS on `127.0.0.1:631` / `[::1]:631`) were bound to loopback.
+- [x] 13. Localhost vs. LAN exposure check (`sudo nmap -sT -p 631 127.0.0.1` OPEN vs. `sudo nmap -sT -p 631 <LOCAL_HOST_IP>` CLOSED) — Demonstrated loopback-only vs. network-exposed services.
+
+### Key Concepts Learned (Day 2)
+- IPv4 address structure, public vs. RFC 1918 private ranges, APIPA, and cloud metadata IP (`169.254.169.254`)
+- CIDR notation, subnet masks, network/broadcast addresses, and usable host calculations
+- Subnet calculation with `ipcalc` and manual subnetting
+- LAN host discovery (`nmap -sn`) and ARP cache / Wireshark verification
+- TCP reliability vs. UDP speed/connectionless behavior and common service ports (`21`, `22`, `53`, `80`, `443`, `631`)
+- Local service enumeration (`nmap -sV`), systemd process verification (`systemctl status`), and socket binding inspection (`ss -lntp`)
+- Loopback (`127.0.0.1` / `[::1]`) vs. LAN interface (`<LOCAL_HOST_IP>`) service exposure
+
+### Practical Tools Used (Day 2)
+- Kali Linux
+- `ipcalc`
+- `nmap` (`-sn`, `-sV`, `-sT -p 631`)
+- `ip` (`ip neigh`, `ip neigh show`)
+- `ss` (`sudo ss -lntp`)
+- `systemctl` (`systemctl status cups`)
+- Wireshark (`arp` display filter)
+
+---
+
 ## Daily Updates Log
+
+### 2026-12-13 — Day 2 (Personal Session COMPLETED & Closed)
+- Completed Day 2 theory and hands-on exercises covering IPv4 addressing, private/public/special IP ranges (APIPA & cloud metadata IP), CIDR & subnetting (`ipcalc` + manual `192.168.1.100/26` calculation), LAN host discovery (`nmap -sn <LOCAL_SUBNET>/24` finding 6 active devices), ARP inspection (`ip neigh show <GATEWAY_IP>` → `<ROUTER_MAC>` and Wireshark `arp` capture), TCP/UDP & common ports, and loopback vs. LAN exposure analysis for CUPS `631/tcp` (`nmap -sV`, `systemctl status cups`, `sudo ss -lntp`, `nmap -sT -p 631`).
+- Created [`my-notes/day-02-ipv4-subnetting-network-discovery.md`](my-notes/day-02-ipv4-subnetting-network-discovery.md) with all 13 activities, commands, verified findings (with personal LAN subnet/IPs replaced by anonymized illustrative examples and router MAC redacted), security observations, and checklist.
+- **Day 2 Status:** COMPLETED & CLOSED (Personal Practical Session); original `Day 1-7: Network+` video playlist remains pending.
 
 ### 2026-12-05 — Day 1 (Personal Session COMPLETED)
 - Finished remaining Day 1 practical networking tasks on Kali Linux: inspected the ARP neighbor table (`ip neigh`), studied neighbor states (`REACHABLE`, `STALE`, `DELAY`, `PROBE`, `FAILED`), analyzed live ARP Request and ARP Reply frames in Wireshark, and completed the Day 1 networking & ARP knowledge assessment (**3/3** on ARP).
@@ -79,7 +125,7 @@ Detailed notes: [`my-notes/day-01-networking-fundamentals.md`](my-notes/day-01-n
 
 ### Days 1–7: Network+
 - [x] **Day 1 (Personal Practical Session):** Networking Fundamentals — interfaces, loopback/ICMP, routing, DNS, traceroute, `ip neigh` & ARP states, Wireshark ARP analysis, assessment (`3/3`) *(COMPLETED — see [Day 1 Notes](my-notes/day-01-networking-fundamentals.md); original N10-009 playlist still pending)*
-- [ ] **Day 2:** Network+ — IPv4 addressing, subnetting, CIDR, private vs. public IPs *(NOT STARTED)*
+- [x] **Day 2 (Personal Practical Session):** Network+ — IPv4 addressing, subnetting, CIDR, private/public & special IPs, `ipcalc`, `nmap` LAN discovery, ARP (`ip neigh` & Wireshark), TCP/UDP & ports, localhost vs. LAN service exposure (`ss`, `systemctl`, `nmap`) *(COMPLETED & CLOSED — see [Day 2 Notes](my-notes/day-02-ipv4-subnetting-network-discovery.md); original N10-009 playlist still pending)*
 - [ ] **Day 3:** Network+ — Ports, protocols (TCP vs. UDP), sockets, listening services
 - [ ] **Day 4:** Network+ — DNS & DHCP (name resolution, dynamic addressing)
 - [ ] **Day 5:** Network+ — Routing, switching, ARP, MAC addresses, default gateways

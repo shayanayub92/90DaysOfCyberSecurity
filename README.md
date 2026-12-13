@@ -13,13 +13,14 @@
 - **Personal Progress & Notes:**
   - Overall Tracker: [`SHAYAN_PROGRESS.md`](./SHAYAN_PROGRESS.md)
   - Day 1 Notes: [`my-notes/day-01-networking-fundamentals.md`](./my-notes/day-01-networking-fundamentals.md)
+  - Day 2 Notes: [`my-notes/day-02-ipv4-subnetting-network-discovery.md`](./my-notes/day-02-ipv4-subnetting-network-discovery.md)
 
 ### Daily Progress Table
 
 | Day | Topic | Status | Exercises Completed | Notes & Next Step |
 | --- | --- | --- | --- | --- |
 | Day 1 | Networking Fundamentals (`ip`, `ping`, `ip route`, DNS, `traceroute`, `ip neigh`, Wireshark ARP) | **COMPLETED** *(Personal Session)* | 16 | [Day 1 Notes](./my-notes/day-01-networking-fundamentals.md) — Personal Day 1 practical labs & assessment complete (ARP score: 3/3). Original [Day 1-7: Network+](#day-1-7-network) playlist still pending. |
-| Day 2 | Network+ — IPv4 Addressing, Subnetting, CIDR | **NOT STARTED** | 0 | — |
+| Day 2 | IPv4 Addressing, Subnetting, CIDR, LAN Discovery & Local Service Exposure (`ipcalc`, `nmap`, `ip neigh`, Wireshark, `ss`, `systemctl`) | **COMPLETED & CLOSED** *(Personal Session)* | 13 | [Day 2 Notes](./my-notes/day-02-ipv4-subnetting-network-discovery.md) — Personal Day 2 theory & hands-on labs complete and closed. Original [Day 1-7: Network+](#day-1-7-network) playlist still pending. |
 
 ---
 
