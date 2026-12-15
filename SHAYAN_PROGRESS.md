@@ -4,13 +4,16 @@
 
 **Personal Day 1 Status:** Day 1: Networking Fundamentals — **COMPLETED** (16/16 Activities)
 **Personal Day 2 Status:** Day 2: IPv4 Addressing, Subnetting, Network Discovery & Local Service Exposure — **COMPLETED & CLOSED** (13/13 Activities)
-**Original Challenge (`Day 1-7: Network+`) Status:** **PENDING** (Professor Messer N10-009 Playlist & related playlist exercises remain)
+**Personal Day 3 Status:** Day 3: CompTIA Network+ N10-009 — OSI Model, Networking Devices & Networking Functions — **COMPLETED** (Theory Study, Career Mapping, Conceptual Automation Example & Quiz: `4/5` — `80%`)
+**Original Challenge (`Day 1-7: Network+`) Status:** **IN PROGRESS** (Day 3 covered Professor Messer N10-009 OSI Model, Networking Devices & Functions; remaining playlist videos & exercises remain)
 **Started:** 2026-12-04
-**Last Updated:** 2026-12-13
+**Last Updated:** 2026-12-15
 **Completed Activities (Day 1):** 16
 **Completed Activities (Day 2):** 13
+**Completed Assessment (Day 3):** 5-question Network+ quiz (`4/5` — `80%`)
 **Tools Used (Day 1):** Kali Linux, terminal, `ping`, `traceroute`, Wireshark
 **Tools Used (Day 2):** Kali Linux, `ipcalc`, `nmap`, `ip`, `ss`, `systemctl`, Wireshark
+**Study Resource (Day 3):** Professor Messer — CompTIA Network+ N10-009 Playlist (theory & quiz; no new terminal labs executed)
 
 ---
 
@@ -100,7 +103,39 @@ Detailed notes: [`my-notes/day-02-ipv4-subnetting-network-discovery.md`](my-note
 
 ---
 
+## Day 3: CompTIA Network+ N10-009 — OSI Model, Networking Devices & Networking Functions — COMPLETED
+
+Detailed notes: [`my-notes/day-03-osi-model-networking-devices-functions.md`](my-notes/day-03-osi-model-networking-devices-functions.md)
+
+### Completed Learning Activities
+- [x] 1. **OSI Model (7 Layers)** — Studied all 7 layers (Physical through Application) and their core responsibilities via Professor Messer's Network+ N10-009 playlist.
+- [x] 2. **Networking Devices** — Studied Router (Layer 3 routing between IP networks), Switch (Layer 2 MAC frame forwarding on a LAN), Firewall (traffic filtering/monitoring), and Wireless Access Point / AP (bridging Wi-Fi clients onto the wired LAN).
+- [x] 3. **Networking Functions** — Studied VPN, DNS, DHCP, NAT, QoS, and CDN.
+- [x] 4. **Security Automation Engineer Career Relevance** — Mapped all 10 topics to SOC Analyst work, network security, Wireshark analysis, Nmap, Wazuh, and Python security automation.
+- [x] 5. **Conceptual Security Automation Design** — Documented how networking fundamentals support a Python-based firewall log monitoring and alerting script (identifying suspicious source IPs, detecting repeated connection attempts, and generating alerts).
+- [x] 6. **Day 3 Quiz (`4/5` — `80%`)** — Answered 4 of 5 questions correctly (Nmap Layer 4 Transport, Switch MAC forwarding, Router IP forwarding, Switch routing False); reviewed Question 5 mistake (**NAT** translates network addresses and does not resolve domain names—**DNS** resolves domain names, **DHCP** assigns IP configuration).
+
+### Key Concepts Learned (Day 3)
+- OSI 7-layer model responsibilities and layer-by-layer troubleshooting/triage
+- Layer 2 switching (MAC addresses) vs. Layer 3 routing (IP networks)
+- Firewalls (allow/deny filtering and logging) and Wireless Access Points (APs)
+- VPN (encrypted remote connectivity), DNS (name-to-IP resolution), DHCP (automatic IP configuration), NAT (private-to-public IP translation), QoS (traffic prioritization), and CDN (distributed web edge caching/protection)
+- Applying networking fundamentals to SOC analysis, Wireshark, Nmap, Wazuh, and Python security automation
+
+### Learning Resource & Referenced Tooling (Day 3)
+- Professor Messer — [CompTIA Network+ N10-009 Playlist](https://www.youtube.com/playlist?list=PLG49S3nxzAnl_tQe3kvnmeMid0mjF8Le8)
+- Conceptual career/tooling mapping: Wireshark, Nmap, Wazuh, Python
+
+---
+
 ## Daily Updates Log
+
+### 2026-12-15 — Day 3 (Completed)
+- Studied **CompTIA Network+ N10-009** topics from Professor Messer's playlist covering the **7-layer OSI Model**, **Networking Devices** (Router, Switch, Firewall, Wireless Access Point), and **Networking Functions** (VPN, DNS, DHCP, NAT, QoS, CDN).
+- Mapped every topic to my **Security Automation Engineer** career path across SOC Analyst workflows, network security, Wireshark, Nmap, Wazuh, and Python security automation, and documented a conceptual Python firewall log monitoring and alerting example.
+- Completed the 5-question Day 3 quiz with a score of **4/5 (80%)**, documenting and clarifying the Question 5 misconception (NAT translates IP addresses; DNS resolves domain names to IP addresses; DHCP assigns IP configuration automatically).
+- Created [`my-notes/day-03-osi-model-networking-devices-functions.md`](my-notes/day-03-osi-model-networking-devices-functions.md).
+- **Day 3 Status:** COMPLETED (Theory & Quiz); original `Day 1-7: Network+` video playlist is in progress.
 
 ### 2026-12-13 — Day 2 (Personal Session COMPLETED & Closed)
 - Completed Day 2 theory and hands-on exercises covering IPv4 addressing, private/public/special IP ranges (APIPA & cloud metadata IP), CIDR & subnetting (`ipcalc` + manual `192.168.1.100/26` calculation), LAN host discovery (`nmap -sn <LOCAL_SUBNET>/24` finding 6 active devices), ARP inspection (`ip neigh show <GATEWAY_IP>` → `<ROUTER_MAC>` and Wireshark `arp` capture), TCP/UDP & common ports, and loopback vs. LAN exposure analysis for CUPS `631/tcp` (`nmap -sV`, `systemctl status cups`, `sudo ss -lntp`, `nmap -sT -p 631`).
@@ -126,7 +161,7 @@ Detailed notes: [`my-notes/day-02-ipv4-subnetting-network-discovery.md`](my-note
 ### Days 1–7: Network+
 - [x] **Day 1 (Personal Practical Session):** Networking Fundamentals — interfaces, loopback/ICMP, routing, DNS, traceroute, `ip neigh` & ARP states, Wireshark ARP analysis, assessment (`3/3`) *(COMPLETED — see [Day 1 Notes](my-notes/day-01-networking-fundamentals.md); original N10-009 playlist still pending)*
 - [x] **Day 2 (Personal Practical Session):** Network+ — IPv4 addressing, subnetting, CIDR, private/public & special IPs, `ipcalc`, `nmap` LAN discovery, ARP (`ip neigh` & Wireshark), TCP/UDP & ports, localhost vs. LAN service exposure (`ss`, `systemctl`, `nmap`) *(COMPLETED & CLOSED — see [Day 2 Notes](my-notes/day-02-ipv4-subnetting-network-discovery.md); original N10-009 playlist still pending)*
-- [ ] **Day 3:** Network+ — Ports, protocols (TCP vs. UDP), sockets, listening services
+- [x] **Day 3:** Network+ (N10-009) — OSI Model (7 layers), Networking Devices (Router, Switch, Firewall, Wireless AP), Networking Functions (VPN, DNS, DHCP, NAT, QoS, CDN), Security Automation Engineer mapping & 5-question quiz (`4/5` — `80%`) *(COMPLETED — see [Day 3 Notes](my-notes/day-03-osi-model-networking-devices-functions.md); remaining N10-009 playlist videos in progress)*
 - [ ] **Day 4:** Network+ — DNS & DHCP (name resolution, dynamic addressing)
 - [ ] **Day 5:** Network+ — Routing, switching, ARP, MAC addresses, default gateways
 - [ ] **Day 6:** Network+ — Network topologies, firewalls, NAT, VLANs, VPNs
